@@ -11,4 +11,3 @@ if !A_IsAdmin {
 ; --- 自动提权代码结束 ---
 
 #Include "capslock_enhance.ahk"
-#Include "swap_lctrl_lalt.ahk"

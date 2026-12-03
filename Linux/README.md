@@ -1,6 +1,6 @@
 # Linux 键位方案
 
-本目录为 **keyd** 配置，通过 `unikeymap.conf` 实现与 Windows/Mac 方案一致的键位映射（左 Ctrl/Alt 交换 + Caps Lock 导航层）。
+本目录为 **keyd** 配置：**Caps 导航第一层**。语义与 [`../generator/mapping.toml`](../generator/mapping.toml) 的 `[layers.caps]` 对齐，但 **不含** macOS 的 Caps+⌘ 第二层、修饰键单击、右 Option 切 Caps Lock（keyd 需另设计）。
 
 
 **使用方式**：
@@ -32,14 +32,7 @@ sudo systemctl stop keyd
 
 ---
 
-## 1. 左 Ctrl / 左 Alt 交换
-
-| 物理键 | 映射为 |
-|--------|--------|
-| `左 Ctrl` | `左 Alt` |
-| `左 Alt`  | `左 Ctrl` |
-
-## 2. Caps Lock 增强
+## Caps Lock 增强
 
 - **单击 Caps Lock** → 发送 **Esc**
 - **长按 Caps Lock** 时进入 **nav** 层，以下键作为导航/功能键

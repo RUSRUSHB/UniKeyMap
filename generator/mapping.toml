@@ -1,0 +1,89 @@
+# ============================================================
+#  键盘分层映射 —— 唯一事实源
+#  改这个文件 → 运行 ./gen_karabiner.py → Karabiner 自动重载
+#  动作名在 actions.py 里定义，可移植到 AutoHotkey
+# ============================================================
+
+[meta]
+profile = "Default profile"
+
+# ------------------------------------------------------------
+# 层主键：单击 = escape，按住 = 进入 caps 层
+# ------------------------------------------------------------
+[base]
+key  = "caps_lock"
+tap  = "escape"
+
+# ------------------------------------------------------------
+# 第一层：按住 Caps 时的导航映射
+# 键名用 Karabiner 的 key_code
+# ------------------------------------------------------------
+[layers.caps]
+title = "Caps 第一层：导航 / 选中 / 鼠标"
+
+h = "move_left"
+j = "move_down"
+k = "move_up"
+l = "move_right"
+w = "move_up"
+s = "move_down"
+z = "move_left"
+x = "move_right"
+
+u = "page_up"
+n = "page_down"
+
+y = "line_start"
+i = "line_end"
+open_bracket  = "parent_up"
+close_bracket = "parent_down"
+
+a = "word_left"
+d = "word_right"
+b = "select_left"
+m = "select_right"
+comma  = "select_word_left"
+period = "select_word_right"
+
+q = "delete_back"
+e = "delete_forward"
+
+spacebar = "enter"
+grave_accent_and_tilde = "enter"
+1 = "slash"
+2 = "backslash"
+
+c = "screenshot_region"
+
+f = "mouse_left"
+g = "mouse_right"
+r = "wheel_up"
+v = "wheel_down"
+
+# ------------------------------------------------------------
+# 按住 Caps 时，单独单击某个修饰键 → 触发的动作
+# （按下期间只要碰了别的键就不触发，所以不影响「Caps+Shift+ 字母」的选中）
+# ------------------------------------------------------------
+[taps]
+left_command  = "delete_word_right"
+right_command = "delete_word_right"
+left_shift    = "shift_enter"
+right_shift   = "shift_enter"
+left_control  = "delete_word_left"
+right_control = "delete_word_left"
+left_option   = "submit"
+right_option  = "submit"
+
+# ------------------------------------------------------------
+# 右 Option 键切换 Caps Lock
+# （Caps 键已经被 base 占用，这是唯一的开关入口）
+#   mode = "tap"    单击切换，按住不动时仍是正常的 Option 修饰键（推荐）
+#   mode = "direct" 彻底改掉，这个键不再能当 Option 用
+# ------------------------------------------------------------
+[capslock_toggle]
+enabled = true
+key     = "right_option"
+mode    = "tap"
+# to_if_alone 会同时发 down/up，caps_lock 需要按住一小会儿才会被系统识别，
+# 所以这里必须给一个 hold_down_milliseconds（毫秒）。
+hold_ms = 200

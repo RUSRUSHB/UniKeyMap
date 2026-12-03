@@ -1,68 +1,50 @@
 # Windows 键位方案
 
-本目录使用 **AutoHotkey v2** 实现键位映射，主入口为 `unikeymap.ahk`。
+**AutoHotkey v2**。入口：
 
-**使用方式**：安装 AutoHotkey v2 后，运行 `unikeymap.ahk` 即可生效。若需在管理员权限窗口内也生效，可右键「以管理员身份运行」。
+| 文件 | 说明 |
+|------|------|
+| `unikeymap_noAdmin.ahk` | Caps 导航层（普通权限） |
+| `unikeymap_admin.ahk` | 自动提权 + `capslock_enhance.ahk`（管理员窗口内也生效） |
 
-> **注意**：此方案在 mstsc（Windows 远程桌面）的窗口中不会工作，以防引发不稳定的结果。
+`capslock_enhance.ahk` 由 **`../generator/gen_ahk.py`** 根据 `mapping.toml` 生成，勿手改。
+
+> 在 mstsc（远程桌面）窗口中不启用，以免不稳定。
 
 ---
 
-## 1. 左 Ctrl / 左 Alt 交换
+## Caps 层（单层）
 
+- **单击 Caps** → `Esc`
+- **按住 Caps** → 下表导航映射（与 Mac caps 层一致）
 
-| 物理键      | 映射为      |
-| -------- | -------- |
-| `左 Ctrl` | `左 Alt`  |
-| `左 Alt`  | `左 Ctrl` |
+| 组合 | 效果 |
+|------|------|
+| `W` / `S`、`HJKL`、`Z` / `X` | 方向 |
+| `U` / `N` | `Page Up` / `Down` |
+| `Y` / `I` | `Home` / `End` |
+| `[` / `]` | `Alt+Up` / `Alt+Down` |
+| `A` / `D` | 词跳 `Ctrl+方向` |
+| `B` / `M`、`,` / `.` | 字符 / 词选中 |
+| `Q` / `E`、 `1` / `2`、 `` ` `` / `Space` | 删除、符号、回车 |
+| `C` | `Win+Shift+S` 区域截图 |
+| `F` / `G`、`R` / `V` | 鼠标点击 / 滚轮 |
 
+### 按住 Caps + 单击修饰键
 
-## 2. Caps Lock 增强
+（Mac 上为 Command / Control / Option / Shift；Windows 对应 Win / Ctrl / Alt / Shift）
 
-- **单击 Caps Lock** → 发送 **Esc**
-- **按住 Caps Lock** 时，以下键作为修饰层：
+| 修饰键 | 效果 |
+|--------|------|
+| `Win`（⌘） | `Ctrl+Delete` 删右侧一词 |
+| `Ctrl` | `Ctrl+Backspace` 删左侧一词 |
+| `Alt`（⌥） | `Ctrl+Enter` 提交 |
+| `Shift` | `Shift+Enter` |
 
-### 方向与移动
+## 重新生成
 
+```bash
+python3 generator/gen_ahk.py
+```
 
-| 组合                             | 效果                                       |
-| ------------------------------ | ---------------------------------------- |
-| `Caps` + `W` / `S`             | 上 / 下                                    |
-| `Caps` + `H` / `J` / `K` / `L` | 左 / 下 / 上 / 右（Vim 风格）                    |
-| `Caps` + `U` / `N`             | `Page Up` / `Page Down`                  |
-| `Caps` + `Y` / `I`             | 行首 / 行尾（`Home` / `End`，对齐 Mac `Cmd`+方向） |
-| `Caps` + `A` / `D`             | 词级跳跃（`Ctrl`+`Left` / `Ctrl`+`Right`）     |
-| `Caps` + `[` / `]`             | 上一级 / 下一级（`Alt`+`Up` / `Alt`+`Down`）   |
-
-
-### 选中
-
-
-| 组合                          | 效果                                      |
-| --------------------------- | --------------------------------------- |
-| `Caps` + `B` / `M`          | 字符级选中（`Shift`+`Left` / `Shift`+`Right`） |
-| `Caps` + `,` / `.`          | 词级选中（`Ctrl`+`Shift`+`Left` / `Right`）   |
-
-
-### 编辑与功能
-
-
-| 组合                                | 效果                               |
-| --------------------------------- | -------------------------------- |
-| `Caps` + `Q` / `E`                | `Backspace` / `Delete`           |
-| `Caps` + `1` / `2`                | `/` / `\`                        |
-| `Caps` + `` ` ``                  | `Enter`                          |
-| `Caps` + `Z` / `X`                | 左 / 右 |
-| `Caps` + `Space`                  | 回车 |
-| `Caps` + `C`                      | 区域截图到剪贴板（`Win`+`Shift`+`S`）      |
-
-
-### 鼠标
-
-
-| 组合                 | 效果        |
-| ------------------ | --------- |
-| `Caps` + `F` / `G` | 鼠标左键 / 右键 |
-| `Caps` + `R` / `V` | 滚轮上 / 滚轮下 |
-
-
+然后重新编译 `*.exe`（若你使用预编译二进制）。

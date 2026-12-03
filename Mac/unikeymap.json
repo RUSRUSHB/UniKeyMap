@@ -1,341 +1,1129 @@
 {
-    "description": "Caps Lock 增强：HJKL/WS方向, UN翻页YI行首尾, []上一级下一级, AD词级跳跃, BM选中, ,.单词选中, Z/X左右, Space回车, Q/E删除, C截图, FG鼠标, RV滚轮",
-    "manipulators": [
+  "title": "UniKeyMap macOS（变量层版）",
+  "rules": [
+    {
+      "description": "Caps 基础：单击 Esc，按住进入 Caps 层",
+      "manipulators": [
         {
-            "description": "基础设置：单击Esc，长按为 Hyper Key (Cmd+Opt+Ctrl+Shift)",
-            "from": {
-                "key_code": "caps_lock",
-                "modifiers": { "optional": ["any"] }
-            },
-            "to": [
-                {
-                    "key_code": "left_shift",
-                    "modifiers": ["left_command", "left_control", "left_option"]
-                }
-            ],
-            "to_if_alone": [{ "key_code": "escape" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + C -> 区域截图至剪切板",
-            "from": {
-                "key_code": "c",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "4",
-                    "modifiers": ["left_command", "left_shift", "left_control"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + Z/X -> 左/右",
-            "from": {
-                "key_code": "z",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "left_arrow" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "x",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "right_arrow" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + W/S/A/D -> 方向与跳跃",
-            "from": {
-                "key_code": "w",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "up_arrow" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "s",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "down_arrow" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + Q/E -> 删除",
-            "from": {
-                "key_code": "q",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "delete_or_backspace" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "e",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "delete_forward" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + 1/2 -> / 和 \\",
-            "from": {
-                "key_code": "1",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "slash" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "2",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "backslash" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + ` -> Enter",
-            "from": {
-                "key_code": "grave_accent_and_tilde",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "return_or_enter" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + HJKL -> 方向键",
-            "from": {
-                "key_code": "h",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "left_arrow" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "j",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "down_arrow" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "k",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "up_arrow" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "l",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "right_arrow" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + U/N -> PageUp/Down",
-            "from": {
-                "key_code": "u",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "page_up" }],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "n",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "page_down" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + [ / ] -> 上一级/下一级 (Cmd+Up/Down)",
-            "from": {
-                "key_code": "open_bracket",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "up_arrow",
-                    "modifiers": ["left_command"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "close_bracket",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "down_arrow",
-                    "modifiers": ["left_command"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + Y/I -> Home/End",
-            "from": {
-                "key_code": "y",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "left_arrow",
-                    "modifiers": ["left_command"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "i",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "right_arrow",
-                    "modifiers": ["left_command"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + A/D -> 词级跳跃",
-            "from": {
-                "key_code": "a",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "left_arrow",
-                    "modifiers": ["left_option"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "d",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "right_arrow",
-                    "modifiers": ["left_option"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + B/M -> 字符级选中",
-            "from": {
-                "key_code": "b",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "left_arrow",
-                    "modifiers": ["left_shift"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "m",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "right_arrow",
-                    "modifiers": ["left_shift"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + ,/. -> 词级选中",
-            "from": {
-                "key_code": "comma",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "left_arrow",
-                    "modifiers": ["left_shift", "left_option"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "from": {
-                "key_code": "period",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [
-                {
-                    "key_code": "right_arrow",
-                    "modifiers": ["left_shift", "left_option"]
-                }
-            ],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + Space -> 回车",
-            "from": {
-                "key_code": "spacebar",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "key_code": "return_or_enter" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + F -> 鼠标左键",
-            "from": {
-                "key_code": "f",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "pointing_button": "button1" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + G -> 鼠标右键",
-            "from": {
-                "key_code": "g",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "pointing_button": "button2" }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + R -> 滚轮上",
-            "from": {
-                "key_code": "r",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "mouse_key": { "vertical_wheel": -32 } }],
-            "type": "basic"
-        },
-        {
-            "description": "Caps + V -> 滚轮下",
-            "from": {
-                "key_code": "v",
-                "modifiers": { "mandatory": ["left_command", "left_control", "left_option", "left_shift"] }
-            },
-            "to": [{ "mouse_key": { "vertical_wheel": 32 } }],
-            "type": "basic"
+          "type": "basic",
+          "description": "单击 escape，按住进入 Caps 层",
+          "from": {
+            "key_code": "caps_lock",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "set_variable": {
+                "name": "caps_layer",
+                "value": 1
+              }
+            }
+          ],
+          "to_after_key_up": [
+            {
+              "set_variable": {
+                "name": "caps_layer",
+                "value": 0
+              }
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "escape"
+            }
+          ]
         }
-    ]
+      ]
+    },
+    {
+      "description": "Caps 层：单击修饰键",
+      "manipulators": [
+        {
+          "type": "basic",
+          "description": "单击 left_command → 删后词 Opt+⌦（按住仍作修饰键）",
+          "from": {
+            "key_code": "left_command",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_command"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "delete_forward",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 right_command → 删后词 Opt+⌦（按住仍作修饰键）",
+          "from": {
+            "key_code": "right_command",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_command"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "delete_forward",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 left_shift → Shift+Enter（按住仍作修饰键）",
+          "from": {
+            "key_code": "left_shift",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_shift"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "return_or_enter",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 right_shift → Shift+Enter（按住仍作修饰键）",
+          "from": {
+            "key_code": "right_shift",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_shift"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "return_or_enter",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 left_control → 删前词 Opt+⌫（按住仍作修饰键）",
+          "from": {
+            "key_code": "left_control",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_control"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "delete_or_backspace",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 right_control → 删前词 Opt+⌫（按住仍作修饰键）",
+          "from": {
+            "key_code": "right_control",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_control"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "delete_or_backspace",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 left_option → Cmd+Enter（按住仍作修饰键）",
+          "from": {
+            "key_code": "left_option",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_option"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "return_or_enter",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "单击 right_option → Cmd+Enter（按住仍作修饰键）",
+          "from": {
+            "key_code": "right_option",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_option"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "return_or_enter",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Caps 第一层：导航 / 选中 / 鼠标",
+      "manipulators": [
+        {
+          "type": "basic",
+          "description": "h → ←",
+          "from": {
+            "key_code": "h",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "j → ↓",
+          "from": {
+            "key_code": "j",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "k → ↑",
+          "from": {
+            "key_code": "k",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "up_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "l → →",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "w → ↑",
+          "from": {
+            "key_code": "w",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "up_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "s → ↓",
+          "from": {
+            "key_code": "s",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "z → ←",
+          "from": {
+            "key_code": "z",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "x → →",
+          "from": {
+            "key_code": "x",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "u → 上翻页",
+          "from": {
+            "key_code": "u",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "page_up"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "n → 下翻页",
+          "from": {
+            "key_code": "n",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "page_down"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "y → 行首 Cmd+←",
+          "from": {
+            "key_code": "y",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "i → 行尾 Cmd+→",
+          "from": {
+            "key_code": "i",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "open_bracket → 上一级 Cmd+↑",
+          "from": {
+            "key_code": "open_bracket",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "up_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "close_bracket → 下一级 Cmd+↓",
+          "from": {
+            "key_code": "close_bracket",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "down_arrow",
+              "modifiers": [
+                "left_command"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "a → 词级左 Opt+←",
+          "from": {
+            "key_code": "a",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "d → 词级右 Opt+→",
+          "from": {
+            "key_code": "d",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "b → 选中 ←",
+          "from": {
+            "key_code": "b",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "m → 选中 →",
+          "from": {
+            "key_code": "m",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_shift"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "comma → 选中词 ←",
+          "from": {
+            "key_code": "comma",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "left_arrow",
+              "modifiers": [
+                "left_shift",
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "period → 选中词 →",
+          "from": {
+            "key_code": "period",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_arrow",
+              "modifiers": [
+                "left_shift",
+                "left_option"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "q → 向后删除",
+          "from": {
+            "key_code": "q",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_or_backspace"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "e → 向前删除",
+          "from": {
+            "key_code": "e",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "delete_forward"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "spacebar → 回车",
+          "from": {
+            "key_code": "spacebar",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "return_or_enter"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "grave_accent_and_tilde → 回车",
+          "from": {
+            "key_code": "grave_accent_and_tilde",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "return_or_enter"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "1 → /",
+          "from": {
+            "key_code": "1",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "slash"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "2 → \\",
+          "from": {
+            "key_code": "2",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "backslash"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "c → 区域截图到剪贴板",
+          "from": {
+            "key_code": "c",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "4",
+              "modifiers": [
+                "left_command",
+                "left_shift",
+                "left_control"
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "f → 鼠标左键",
+          "from": {
+            "key_code": "f",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "pointing_button": "button1"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "g → 鼠标右键",
+          "from": {
+            "key_code": "g",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "pointing_button": "button2"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "r → 滚轮上",
+          "from": {
+            "key_code": "r",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "mouse_key": {
+                "vertical_wheel": -32
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "description": "v → 滚轮下",
+          "from": {
+            "key_code": "v",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "mouse_key": {
+                "vertical_wheel": 32
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "right_option → 切换 Caps Lock",
+      "manipulators": [
+        {
+          "type": "basic",
+          "description": "单击 → 切换 Caps Lock（按住仍作修饰键）",
+          "from": {
+            "key_code": "right_option",
+            "modifiers": {
+              "optional": [
+                "any"
+              ]
+            }
+          },
+          "to": [
+            {
+              "key_code": "right_option"
+            }
+          ],
+          "to_if_alone": [
+            {
+              "key_code": "caps_lock",
+              "hold_down_milliseconds": 200
+            }
+          ],
+          "conditions": [
+            {
+              "type": "variable_if",
+              "name": "caps_layer",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

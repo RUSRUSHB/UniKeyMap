@@ -1,22 +1,21 @@
 # UniKeyMap
 
-跨平台统一键位方案：左 Ctrl/Alt 交换 + Caps Lock 导航层，在 Windows、Mac、Linux 上保持一致的输入与导航习惯。
+跨平台 **Caps 导航层** 方案。语义定义在 [`generator/mapping.toml`](generator/mapping.toml)，Mac / Windows 由生成器出产物。
 
 ## 方案概览
 
 | 项目 | 说明 |
 |------|------|
-| **`左 Ctrl` / `左 Alt`** | 交换（与 Mac 修饰键位置一致） |
-| **`Caps Lock`** | 单击 → `Esc`；长按进入导航层（方向、翻页、行首尾、词跳、选中、删除、回车等） |
+| **`Caps Lock`** | 单击 → `Esc`；按住进入导航层（macOS 为 Karabiner 变量层；修饰键单击见各平台 README） |
 
-各平台具体键位表与快捷键见对应子目录 README。
+各平台键位表与安装见子目录 README。技术说明见 `wip/kbd-layers/BRIEF.md`（本地导出，不入 Git）。
 
 ## 平台与用法
 
-| 平台 | 说明与用法 | 实现 |
-|------|------------|------|
-| **Linux** | [Linux/README.md](Linux/README.md) | [keyd](https://github.com/rvaiya/keyd) |
-| **Windows** | [Windows/README.md](Windows/README.md) | [AutoHotkey v2](https://www.autohotkey.com/) |
-| **Mac** | [Mac/README.md](Mac/README.md) | [Karabiner-Elements](https://karabiner-elements.pqrs.org/) |
+| 平台 | 说明 | 实现 |
+|------|------|------|
+| **Mac** | [Mac/README.md](Mac/README.md) | Karabiner，`Mac/unikeymap.json` |
+| **Windows** | [Windows/README.md](Windows/README.md) | AutoHotkey v2；`capslock_enhance.ahk` 由 `generator/gen_ahk.py` 生成 |
+| **Linux** | [Linux/README.md](Linux/README.md) | [keyd](https://github.com/rvaiya/keyd)（Caps 导航第一层） |
 
-按需进入对应目录，按该目录 README 安装并启用即可。
+改映射：编辑 `generator/mapping.toml` → 运行 `generator/gen_mac_rules.py` / `generator/gen_ahk.py`（或与 `~/Work/kbd-layers` 同步后 `export.py`）。
