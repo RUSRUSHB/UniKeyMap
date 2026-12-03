@@ -1,6 +1,6 @@
 ; Caps Lock 增强
 ; 单击 CapsLock = Esc；按住 CapsLock + 以下键：
-; HJKL/WS 方向, UN 翻页, YI Home/End, AD 词跳, BM 字符选中, ,. 词选, ZX 左右, Space 回车, QE 删除, C 区域截图
+; HJKL/WS 方向, UN 翻页, YI 行首尾, [] 上一级下一级, AD 词跳, BM 字符选中, ,. 词选, ZX 左右, Space 回车, QE 删除, C 截图, FG 鼠标, RV 滚轮
 
 #Requires AutoHotkey v2.0
 SendMode "Input"
@@ -27,15 +27,15 @@ j::Send "{Down}"
 k::Send "{Up}"
 l::Send "{Right}"
 
-; --- 翻页 / Home End ---
+; --- 翻页 / 行首尾（Mac 为 Cmd+左右，此处 Home/End） ---
 u::Send "{PgUp}"
 n::Send "{PgDn}"
 y::Send "{Home}"
 i::Send "{End}"
 
-; --- Alt + 上/下 (如资源管理器/浏览器后退前进) ---
+; --- 上一级 / 下一级（Alt + 上/下，对齐 Mac Cmd+Up/Down） ---
 [::Send "!{Up}"
-]::Send "{Enter}"
+]::Send "!{Down}"
 
 ; --- 删除 ---
 q::Send "{Backspace}"
@@ -56,8 +56,8 @@ m::Send "+{Right}"
 ,::Send "^+{Left}"
 .::Send "^+{Right}"
 
-; --- 关闭窗口 ---
-Space::Send "!{F4}"
+; --- 回车 ---
+Space::Send "{Enter}"
 
 ; --- 左 / 右 ---
 z::Send "{Left}"
@@ -73,18 +73,4 @@ r::Send "{WheelUp}"
 v::Send "{WheelDown}"
 
 #HotIf
-; --- 第一大类结束 --- 
-
-; LCtrl, LAlt = Ctrl+shift+Left, Ctrl+shift+Right（远程桌面中不启用）
-#HotIf !IsRemoteDesktop()
-CapsLock & LCtrl::{
-    Send "^+{Left}"
-}
-CapsLock & LAlt::{
-    Send "^+{Right}"
-}
-
-; RAlt: Alt+F4
-CapsLock & RAlt::{
-    Send "!{F4}"
-}
+; --- 第一大类结束 ---

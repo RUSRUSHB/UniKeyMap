@@ -53,9 +53,9 @@ sudo systemctl stop keyd
 | `Caps` + `W` / `S` | 上 / 下 |
 | `Caps` + `H` / `J` / `K` / `L` | 左 / 下 / 上 / 右（Vim 风格） |
 | `Caps` + `U` / `N` | `Page Up` / `Page Down` |
-| `Caps` + `Y` / `I` | `Home` / `End` |
+| `Caps` + `Y` / `I` | 行首 / 行尾（`Home` / `End`，对齐 Mac `Cmd`+方向） |
 | `Caps` + `A` / `D` | 词级跳跃（`Ctrl`+`Left` / `Ctrl`+`Right`） |
-| `Caps` + `[` / `]` | `Alt`+`Up` / `Alt`+`Down`（如资源管理器上一级/下一级） |
+| `Caps` + `[` / `]` | 上一级 / 下一级（`Alt`+`Up` / `Alt`+`Down`） |
 
 ### 选中
 
@@ -63,7 +63,6 @@ sudo systemctl stop keyd
 |------|------|
 | `Caps` + `B` / `M` | 字符级选中（`Shift`+`Left` / `Shift`+`Right`） |
 | `Caps` + `,` / `.` | 词级选中（`Ctrl`+`Shift`+`Left` / `Right`） |
-| `Caps` + `左 Ctrl` / `左 Alt` | 同上词级选中左 / 右 |
 
 ### 编辑与功能
 
@@ -73,7 +72,7 @@ sudo systemctl stop keyd
 | `Caps` + `1` / `2` | `/` / `\` |
 | `Caps` + `` ` `` | `Enter` |
 | `Caps` + `Z` / `X` | 左 / 右 |
-| `Caps` + `Space` / `右 Alt` | 关闭当前窗口（`Alt`+`F4`） |
+| `Caps` + `Space` | 回车 |
 | `Caps` + `C` | 区域截图到剪贴板（`Shift`+`PrintScreen`，需配合系统快捷键） |
 
 ### 鼠标
